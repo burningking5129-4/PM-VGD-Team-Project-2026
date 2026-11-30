@@ -20,6 +20,10 @@ TagManager:
   - roomTwo
   - roomThree
   - attackBox
+  - fireArmorStand
+  - waterArmorStand
+  - natureArmorStand
+  - emptyArmorStand
   layers:
   - Default
   - TransparentFX

@@ -1,5 +1,4 @@
 using System.Collections;
-
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -11,6 +10,7 @@ public class enemy : MonoBehaviour
     public float speed = 2f;
     public float strength = 10f;
     public float attackCooldown = 1.5f;
+    public string elementType;
 
     public bool isAttacking = false;
 
@@ -20,6 +20,7 @@ public class enemy : MonoBehaviour
     Rigidbody2D rb;
     Transform destination;
     Vector2 moveAim;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -63,6 +64,26 @@ public class enemy : MonoBehaviour
         {
             isAttacking = true;
             player.hp -= strength;
+
+            /* applying a enemy damage buff became something much more complicated very fast
+            if (player.armorType == "none")
+            {
+                player.hp -= strength;
+            } 
+            else if (player.armorType == "fire" && elementType == "water")
+            {
+                player.hp -= strength;
+            }
+            else if (player.armorType == "water" && elementType == "nature")
+            {
+                player.hp -= strength;
+            }
+            else if (player.armorType == "nature" && elementType == "fire")
+            {
+                player.hp -= strength;
+            }
+            */
+
             StartCoroutine("damageCooldown");
         }
     }

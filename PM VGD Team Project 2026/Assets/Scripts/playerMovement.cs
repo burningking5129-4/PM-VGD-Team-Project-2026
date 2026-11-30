@@ -7,8 +7,8 @@ public class playerMovement : MonoBehaviour
 {
     //player movement variables \ speed doesnt change in script, must change in inspector
     public float speed = 3.5f;
-    public float hp;
-    public float maxhp;
+    public float hp = 100f;
+    public float maxhp = 100f;
 
     public int roomNum;
 
@@ -18,6 +18,23 @@ public class playerMovement : MonoBehaviour
     public string findingGate;
     public string weaponHeld;
     public string weaponType;
+
+    /*
+    the armor system works by colliding with a armor stand to swap between armor sets.
+    Once it collides with an amror stand, it updates "currentArmor" to the corisponding armor and the booligan 
+    "armorFlag" turns true and alows an if statement to be run which activates the fuction "armorUpdate". 
+    in armorUpdate, its basically a giant if statement that currentlyonly applies an increase in max health, 
+    it would be hard to have it affect the damage buffs/debuffs becausethe statement that effects 
+    enemy's health and player's health isn't within "playerMovement". For having the armor being upgraded, 
+    we change the name of the armor veriable's into something like "advancedFire" and a if statement within armorUpdate
+    has its corresponding effects.
+    */
+    public bool armorFlag = false;
+    public string currentArmor = "none";
+    public string armorType = "none";
+    public string fireArmor = "fire";
+    public string waterArmor = "water";
+    public string natureArmor = "nature";
 
     public bool isAttacking = false;
     public bool canAttack = false;
@@ -31,6 +48,7 @@ public class playerMovement : MonoBehaviour
     public gameManager gm;
     public WeaponScript weapon;
 
+    Camera cam;
     Transform weaponSlot;
     public Rigidbody2D rb;
     public Vector2 moveInput;
@@ -59,8 +77,13 @@ public class playerMovement : MonoBehaviour
     void Update()
     {
         rb.linearVelocity = moveInput * speed;
-
         rb.rotation = Mathf.Atan2(Camera.main.ScreenToWorldPoint(Input.mousePosition).y - transform.position.y, Camera.main.ScreenToWorldPoint(Input.mousePosition).x - transform.position.x) * Mathf.Rad2Deg;
+        
+        if (armorFlag == true)
+        {
+            armorFlag = false;
+            armorUpdate();
+        }
     }
 
     //moves the player
@@ -98,6 +121,14 @@ public class playerMovement : MonoBehaviour
         weapon.Attack();
     }
 
+    public void interact(InputAction.CallbackContext context)
+    {
+        if (context.ReadValueAsButton())
+        {
+            
+        }
+    }
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
         findingWeapon = collision.gameObject;
@@ -106,13 +137,6 @@ public class playerMovement : MonoBehaviour
             if (collision.gameObject.tag == findWeaponName())
             {
                 collision.gameObject.transform.SetPositionAndRotation(weaponSlot.position, new Quaternion(0, 0, 0, 0));
-                if (findWeaponName() == "spear" || findWeaponName() == "sword")
-                {
-                    weaponType = "melee";
-                } else if(findWeaponName() == "bow") 
-                {
-                    weaponType = "ranged";
-                }
 
                     weaponHeld = collision.gameObject.tag;
 
@@ -151,6 +175,30 @@ public class playerMovement : MonoBehaviour
                     }
                 }
         
+        if(collision.gameObject.tag == "fireArmorStand")
+        {
+            armorFlag = true;
+            currentArmor = fireArmor;
+            armorType = "fire";
+        }
+        else if (collision.gameObject.tag == "waterArmorStand")
+        {
+            armorFlag = true;
+            currentArmor = waterArmor;
+            armorType = "water";
+        }
+        else if (collision.gameObject.tag == "natureArmorStand")
+        {
+            armorFlag = true;
+            currentArmor = natureArmor;
+            armorType = "nature";
+        }
+        else if (collision.gameObject.tag == "emptyArmorStand")
+        {
+            armorFlag = true;
+            currentArmor = "none";
+            armorType = "none";
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -169,6 +217,53 @@ public class playerMovement : MonoBehaviour
             weapon.weaponRb.linearVelocity = Vector2.zero;
             currentWeaponObj = null;
         }
+    }
+    public void armorUpdate()
+    {
+        if(currentArmor == "none")
+        {
+            maxhp = 100;
+        } 
+
+        else if (currentArmor == "fire")
+        {
+            maxhp = 125;
+        }
+        else if (currentArmor == "advancedFire")
+        {
+            maxhp = 150;
+        }
+        else if (currentArmor == "masterFire")
+        {
+            maxhp = 200;
+        }
+
+        else if (currentArmor == "water")
+        {
+            maxhp = 125;
+        }
+        else if (currentArmor == "advancedWater")
+        {
+            maxhp = 150;
+        }
+        else if (currentArmor == "masterWater")
+        {
+            maxhp = 200;
+        }
+
+        else if (currentArmor == "nature")
+        {
+            maxhp = 125;
+        }
+        else if (currentArmor == "advancedNature")
+        {
+            maxhp = 150;
+        }
+        else if (currentArmor == "masterNature")
+        {
+            maxhp = 200;
+        }
+
     }
 }
 //new Quaternion(0, 0, -90f, 90)
