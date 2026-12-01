@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.Rendering;
 using Unity.Cinemachine;
+using System;
 
 public class gameManager : MonoBehaviour
 {
@@ -41,8 +42,9 @@ public class gameManager : MonoBehaviour
             healthBar.fillAmount = (float)player.hp / (float)player.maxhp;
         }
 
-        if (player.hp <= 0)
+        if (player.hp <= 0f)
         {
+            Console.WriteLine("yourbad");
             Time.timeScale = 0;
             deathScreen.SetActive(true);
         }

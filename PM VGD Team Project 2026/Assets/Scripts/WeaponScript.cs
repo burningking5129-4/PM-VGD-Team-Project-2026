@@ -23,7 +23,7 @@ public class WeaponScript : MonoBehaviour
     public string weaponType;
 
     [Header("Weapon Stats")]
-    public int weaponDamage;
+    public float weaponDamage;
     public float weaponStartup;
     public float weaponCooldown;
 

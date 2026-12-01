@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class enemy : MonoBehaviour
 {
-    public int health;
-    public int roomNumber;
+    public float health;
+    public int enemyRoomNum;
 
     public float speed = 2f;
     public float strength = 10f;
@@ -29,7 +29,7 @@ public class enemy : MonoBehaviour
             // Finds the player automatically in the scene
             player = FindAnyObjectByType<playerMovement>();
         }
-        roomNumber = 0;
+        //playerRoomNum = 0;
         rb = GetComponent<Rigidbody2D>();
         destination = GameObject.Find("player").transform;
         weapon = player.currentWeaponObj.GetComponent<WeaponScript>();
@@ -38,7 +38,7 @@ public class enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (roomNumber == player.roomNum)
+        if (enemyRoomNum == player.playerRoomNum)
         {
             Vector3 direction = (destination.position - transform.position);
             moveAim = direction;
@@ -52,7 +52,7 @@ public class enemy : MonoBehaviour
 
     public void FixedUpdate()
     {
-        if (roomNumber == player.roomNum)
+        if (enemyRoomNum == player.playerRoomNum)
         {
            rb.linearVelocity = new Vector2(moveAim.x, moveAim.y) * speed;
         }
@@ -63,28 +63,29 @@ public class enemy : MonoBehaviour
         if (collision.gameObject.tag == "player")
         {
             isAttacking = true;
-            player.hp -= strength;
 
-            /* applying a enemy damage buff became something much more complicated very fast
-            if (player.armorType == "none")
+            //this checks if the armor typing is not in favor for the player,
+            //if the typing is not against the player the enemy deals their normal damage.
+            //We can easly make it help the player as well if the typing is in favor,
+            //but thats more of a balancing issue that we can deal with in BETA
+            if (player.armorType == "fire" && elementType == "water")
             {
-                player.hp -= strength;
-            } 
-            else if (player.armorType == "fire" && elementType == "water")
-            {
-                player.hp -= strength;
+                player.hp -= strength * 1.5f;
             }
             else if (player.armorType == "water" && elementType == "nature")
             {
-                player.hp -= strength;
+                player.hp -= strength * 1.5f;
             }
             else if (player.armorType == "nature" && elementType == "fire")
             {
+                player.hp -= strength * 1.5f;
+            }
+            else
+            {
                 player.hp -= strength;
             }
-            */
 
-            StartCoroutine("damageCooldown");
+                StartCoroutine("damageCooldown");
         }
     }
 
@@ -92,7 +93,7 @@ public class enemy : MonoBehaviour
     {
         if (other.gameObject.tag == "roomOne")
         {
-            roomNumber = 1;
+            enemyRoomNum = 1;
             Debug.Log("enemy is in room one");
         }
     }
@@ -105,7 +106,39 @@ public class enemy : MonoBehaviour
             {
                 if (player.isAttacking == true)
                 {
-                    health -= weapon.weaponDamage;
+                    //this is helps the player if typing is in favor
+                    if (elementType == "fire" && player.weaponHeld == "bow")
+                    {
+                        health -= weapon.weaponDamage * 1.5f;
+                    }
+                    else if (elementType == "water" && player.weaponHeld == "spear")
+                    {
+                        health -= weapon.weaponDamage * 1.5f;
+                    }
+                    else if (elementType == "nature" && player.weaponHeld == "sword")
+                    {
+                        health -= weapon.weaponDamage * 1.5f;
+                    }
+
+                    // this is for when the typing is not in favor for the player
+                    else if(elementType == "fire" && player.weaponHeld == "spear")
+                    {
+                        health -= weapon.weaponDamage * 0.75f;
+                    }
+                    else if (elementType == "water" && player.weaponHeld == "sword")
+                    {
+                        health -= weapon.weaponDamage * 0.75f;
+                    }
+                    else if (elementType == "nature" && player.weaponHeld == "bow")
+                    {
+                        health -= weapon.weaponDamage * 0.75f;
+                    }
+
+                    //if typing doesn't have an effect, normal damage is dealt
+                    else
+                    {
+                        health -= weapon.weaponDamage;
+                    }
                 }
             }
         }

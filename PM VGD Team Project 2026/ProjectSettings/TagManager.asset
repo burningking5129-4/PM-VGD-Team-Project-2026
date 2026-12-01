@@ -16,14 +16,12 @@ TagManager:
   - enemy
   - UI
   - playerSpawn
-  - roomOne
-  - roomTwo
-  - roomThree
   - attackBox
   - fireArmorStand
   - waterArmorStand
   - natureArmorStand
   - emptyArmorStand
+  - room
   layers:
   - Default
   - TransparentFX

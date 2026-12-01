@@ -10,14 +10,14 @@ public class playerMovement : MonoBehaviour
     public float hp = 100f;
     public float maxhp = 100f;
 
-    public int roomNum;
+    public int playerRoomNum;
 
     public string foundWeapon;
     public string[] weaponsKnown;
     public string[] gate;
     public string findingGate;
     public string weaponHeld;
-    public string weaponType;
+    public bool isWeaponHeld = false;
 
     /*
     the armor system works by colliding with a armor stand to swap between armor sets.
@@ -47,6 +47,7 @@ public class playerMovement : MonoBehaviour
 
     public gameManager gm;
     public WeaponScript weapon;
+    public roomDetection roomDec;
 
     Camera cam;
     Transform weaponSlot;
@@ -118,7 +119,10 @@ public class playerMovement : MonoBehaviour
 
     public void attack()
     {
-        weapon.Attack();
+        if (isWeaponHeld)
+        {
+            weapon.Attack();
+        }
     }
 
     public void interact(InputAction.CallbackContext context)
@@ -152,6 +156,8 @@ public class playerMovement : MonoBehaviour
                 currentWeaponCol = currentWeaponObj.GetComponent<Collider2D>();
                 weapon = currentWeaponObj.GetComponent<WeaponScript>();
                 canAttack = true;
+
+                isWeaponHeld = true;
             }
         }
                 findingGate = collision.gameObject.tag;
@@ -203,9 +209,9 @@ public class playerMovement : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.tag == "roomOne")
+        if (other.gameObject.tag == "room")
         {
-            roomNum = 1;
+            playerRoomNum = roomDec.roomNum;
         }
     }
     public void Drop()
@@ -216,6 +222,8 @@ public class playerMovement : MonoBehaviour
             weaponSlot.DetachChildren();
             weapon.weaponRb.linearVelocity = Vector2.zero;
             currentWeaponObj = null;
+
+            isWeaponHeld = false;
         }
     }
     public void armorUpdate()
