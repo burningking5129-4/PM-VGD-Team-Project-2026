@@ -9,7 +9,11 @@ public class playerMovement : MonoBehaviour
     public float speed = 3.5f;
     public float hp = 100f;
     public float maxhp = 100f;
+    public float agility = 1;
+    public float endurance = 1;
+    public float strength = 1;
 
+    public int moneyCount = 0;
     public int playerRoomNum;
 
     public string foundWeapon;
@@ -17,10 +21,16 @@ public class playerMovement : MonoBehaviour
     public string[] gate;
     public string findingGate;
     public string weaponHeld;
+    public string currentArmor = "none";
+    public string armorType = "none";
+    public string fireArmor = "fire";
+    public string waterArmor = "water";
+    public string natureArmor = "nature";
+
     public bool isWeaponHeld = false;
 
     /*
-    the armor system works by colliding with a armor stand to swap between armor sets.
+    the current armor system works by colliding with a armor stand to swap between armor sets.
     Once it collides with an amror stand, it updates "currentArmor" to the corisponding armor and the booligan 
     "armorFlag" turns true and alows an if statement to be run which activates the fuction "armorUpdate". 
     in armorUpdate, its basically a giant if statement that currentlyonly applies an increase in max health, 
@@ -30,12 +40,6 @@ public class playerMovement : MonoBehaviour
     has its corresponding effects.
     */
     public bool armorFlag = false;
-    public string currentArmor = "none";
-    public string armorType = "none";
-    public string fireArmor = "fire";
-    public string waterArmor = "water";
-    public string natureArmor = "nature";
-
     public bool isAttacking = false;
     public bool canAttack = false;
 
@@ -53,6 +57,7 @@ public class playerMovement : MonoBehaviour
     Transform weaponSlot;
     public Rigidbody2D rb;
     public Vector2 moveInput;
+    public Canvas canvas;
 
     //initializes variables
     void Start()
@@ -62,6 +67,7 @@ public class playerMovement : MonoBehaviour
         gameObject.transform.position = spawnPoint.transform.position;
         DontDestroyOnLoad(gm);
         DontDestroyOnLoad(gameObject);
+        DontDestroyOnLoad(canvas);
         weaponSlot = transform.GetChild(0);
         rb.GetComponent<Rigidbody2D>();
         weaponsKnown = new string[3];
@@ -74,12 +80,12 @@ public class playerMovement : MonoBehaviour
         gate[2] = "natureGate";
     }
 
-   //defines the velocity
+    //defines the velocity
     void Update()
     {
         rb.linearVelocity = moveInput * speed;
         rb.rotation = Mathf.Atan2(Camera.main.ScreenToWorldPoint(Input.mousePosition).y - transform.position.y, Camera.main.ScreenToWorldPoint(Input.mousePosition).x - transform.position.x) * Mathf.Rad2Deg;
-        
+
         if (armorFlag == true)
         {
             armorFlag = false;
@@ -95,9 +101,9 @@ public class playerMovement : MonoBehaviour
 
     public string findWeaponName()
     {
-        for(int i = 0; i < weaponsKnown.Length; i++)
+        for (int i = 0; i < weaponsKnown.Length; i++)
         {
-            if(findingWeapon.tag  == weaponsKnown[i])
+            if (findingWeapon.tag == weaponsKnown[i])
             {
                 foundWeapon = weaponsKnown[i];
             }
@@ -129,7 +135,7 @@ public class playerMovement : MonoBehaviour
     {
         if (context.ReadValueAsButton())
         {
-            
+
         }
     }
 
@@ -142,7 +148,7 @@ public class playerMovement : MonoBehaviour
             {
                 collision.gameObject.transform.SetPositionAndRotation(weaponSlot.position, new Quaternion(0, 0, 0, 0));
 
-                    weaponHeld = collision.gameObject.tag;
+                weaponHeld = collision.gameObject.tag;
 
                 collision.gameObject.transform.SetParent(weaponSlot);
 
@@ -160,28 +166,28 @@ public class playerMovement : MonoBehaviour
                 isWeaponHeld = true;
             }
         }
-                findingGate = collision.gameObject.tag;
-                if (collision.gameObject.tag == findGate())
-                {
-                    if (findGate() == "fireGate")
-                    {
-                        SceneManager.LoadScene(1);
-                    }
-                    else if (findGate() == "waterGate")
-                    {
-                        SceneManager.LoadScene(3);
-                    }
-                    else if (findGate() == "natureGate")
-                    {
-                        SceneManager.LoadScene(2);
-                    }
-                    if (collision.gameObject.tag == "dungonExit")
-                    {
-                        SceneManager.LoadScene(4);
-                    }
-                }
-        
-        if(collision.gameObject.tag == "fireArmorStand")
+        findingGate = collision.gameObject.tag;
+        if (collision.gameObject.tag == findGate())
+        {
+            if (findGate() == "fireGate")
+            {
+                SceneManager.LoadScene(1);
+            }
+            else if (findGate() == "waterGate")
+            {
+                SceneManager.LoadScene(3);
+            }
+            else if (findGate() == "natureGate")
+            {
+                SceneManager.LoadScene(2);
+            }
+            if (collision.gameObject.tag == "dungonExit")
+            {
+                SceneManager.LoadScene(4);
+            }
+        }
+
+        if (collision.gameObject.tag == "fireArmorStand")
         {
             armorFlag = true;
             currentArmor = fireArmor;
@@ -204,6 +210,14 @@ public class playerMovement : MonoBehaviour
             armorFlag = true;
             currentArmor = "none";
             armorType = "none";
+        }
+        if (collision.gameObject.tag == "coin (temporary)")
+        {
+            moneyCount++;
+        }
+        if (collision.gameObject.tag == "blacksmithDoor")
+        {
+            SceneManager.LoadScene(6);
         }
     }
 
@@ -228,10 +242,10 @@ public class playerMovement : MonoBehaviour
     }
     public void armorUpdate()
     {
-        if(currentArmor == "none")
+        if (currentArmor == "none")
         {
             maxhp = 100;
-        } 
+        }
 
         else if (currentArmor == "fire")
         {
@@ -274,5 +288,4 @@ public class playerMovement : MonoBehaviour
 
     }
 }
-//new Quaternion(0, 0, -90f, 90)
 

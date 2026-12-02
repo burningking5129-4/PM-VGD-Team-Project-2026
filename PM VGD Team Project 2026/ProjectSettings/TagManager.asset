@@ -22,6 +22,8 @@ TagManager:
   - natureArmorStand
   - emptyArmorStand
   - room
+  - roomOne
+  - blacksmithDoor
   layers:
   - Default
   - TransparentFX
