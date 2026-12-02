@@ -75,4 +75,10 @@ public class gameManager : MonoBehaviour
     {
         Application.Quit();
     }
+
+    public void closeOut()
+    {
+        upgradeScreen.SetActive(false);
+        Time.timeScale = 1;
+    }
 }
