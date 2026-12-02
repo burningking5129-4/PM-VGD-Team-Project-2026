@@ -10,9 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 3462075397340586191}
   - component: {fileID: 7612907530050221196}
-  - component: {fileID: 8623565676519726281}
-  - component: {fileID: 2741942910627786973}
   - component: {fileID: 2420164773726860325}
+  - component: {fileID: 8623565676519726281}
+  - component: {fileID: 928510530858445190}
+  - component: {fileID: 4557836598973297084}
   m_Layer: 0
   m_Name: enemyWisp
   m_TagString: enemy
@@ -95,7 +96,65 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &2420164773726860325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7963629344999490419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b01c2aca3701f8243b648984334a6433, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::enemy
+  health: 10
+  enemyRoomNum: 0
+  speed: 1
+  strength: 10
+  attackCooldown: 1.5
+  elementType: 
+  isAttacking: 0
+  attackPlayer: 0
+  player: {fileID: 0}
+  weapon: {fileID: 0}
 --- !u!58 &8623565676519726281
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7963629344999490419}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.5
+--- !u!58 &928510530858445190
 CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -131,7 +190,7 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
---- !u!50 &2741942910627786973
+--- !u!50 &4557836598973297084
 Rigidbody2D:
   serializedVersion: 5
   m_ObjectHideFlags: 0
@@ -158,24 +217,3 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &2420164773726860325
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7963629344999490419}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b01c2aca3701f8243b648984334a6433, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::enemy
-  health: 10
-  roomNumber: 0
-  speed: 2
-  strength: 10
-  attackCooldown: 1.5
-  isAttacking: 0
-  player: {fileID: 0}
-  weapon: {fileID: 0}
-  Spear: {fileID: 0}

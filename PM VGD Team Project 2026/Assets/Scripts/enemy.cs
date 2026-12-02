@@ -13,6 +13,7 @@ public class enemy : MonoBehaviour
     public string elementType;
 
     public bool isAttacking = false;
+    public bool attackPlayer = false;
 
     public playerMovement player;
     public WeaponScript weapon;
@@ -24,6 +25,8 @@ public class enemy : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        attackPlayer = false;
+
         if (player == null)
         {
             // Finds the player automatically in the scene
@@ -38,7 +41,7 @@ public class enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (enemyRoomNum == player.playerRoomNum)
+        if (enemyRoomNum == player.playerRoomNum && attackPlayer == true)
         {
             Vector3 direction = (destination.position - transform.position);
             moveAim = direction;
@@ -48,13 +51,22 @@ public class enemy : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        if(enemyRoomNum == player.playerRoomNum)
+        {
+            attackPlayer = true;
+        }
+        if(enemyRoomNum != player.playerRoomNum)
+        {
+            attackPlayer = false;
+        }
     }
 
     public void FixedUpdate()
     {
-        if (enemyRoomNum == player.playerRoomNum)
+        if (enemyRoomNum == player.playerRoomNum && attackPlayer == true)
         {
-           rb.linearVelocity = new Vector2(moveAim.x, moveAim.y) * speed;
+            rb.linearVelocity = new Vector2(moveAim.x, moveAim.y) * speed;
         }
     }
 
@@ -91,11 +103,15 @@ public class enemy : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.tag == "roomOne")
+        /*
+        if (other.gameObject.tag == "player")
         {
-            enemyRoomNum = 1;
-            Debug.Log("enemy is in room one");
+            if (enemyRoomNum == player.playerRoomNum)
+            {
+                attackPlayer = true;
+            }
         }
+        */
     }
 
     private void OnTriggerStay2D(Collider2D collision)
