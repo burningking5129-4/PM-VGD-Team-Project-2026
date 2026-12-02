@@ -225,7 +225,7 @@ public class playerMovement : MonoBehaviour
     {
         if (other.gameObject.tag == "room")
         {
-            playerRoomNum = roomDec.roomNum;
+            playerRoomNum = other.GetComponent<roomDetection>().roomNum;
         }
     }
     public void Drop()
