@@ -11,7 +11,10 @@ public class gameManager : MonoBehaviour
     public playerMovement player;
     public WeaponScript weapon;
 
+    public TextMeshProUGUI gelors;
+
     public GameObject deathScreen;
+    public GameObject upgradeScreen;
 
     public Image healthBar;
 
@@ -20,10 +23,13 @@ public class gameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
         if (SceneManager.GetActiveScene().buildIndex != 5)
         {
             deathScreen = GameObject.Find("DeathScreen");
             deathScreen.SetActive(false);
+            upgradeScreen = GameObject.Find("upgradeScreen");
+            upgradeScreen.SetActive(false);
             DontDestroyOnLoad(camera);
             Time.timeScale = 1;
 
@@ -31,12 +37,14 @@ public class gameManager : MonoBehaviour
 
             healthBar = GameObject.Find("HealthBar").GetComponent<Image>();
 
+            gelors = GameObject.Find("gelors").GetComponent<TextMeshProUGUI>();
         }
     }
 
     // Update is called once per frame
     void Update()
     {
+        gelors.text = "Gelors: " + player.moneyCount;
         if (healthBar != null)
         {
             healthBar.fillAmount = (float)player.hp / (float)player.maxhp;
