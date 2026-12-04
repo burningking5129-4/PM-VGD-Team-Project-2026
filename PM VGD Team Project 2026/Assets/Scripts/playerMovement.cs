@@ -211,7 +211,7 @@ public class playerMovement : MonoBehaviour
             currentArmor = "none";
             armorType = "none";
         }
-        if (collision.gameObject.tag == "coin (temporary)")
+        if (collision.gameObject.tag == "coin")
         {
             moneyCount++;
         }
@@ -285,7 +285,20 @@ public class playerMovement : MonoBehaviour
         {
             maxhp = 200;
         }
+    }
 
+    public void openStatScreen()
+    {
+        if (gm.statScreenOpen == false)
+        {
+            gm.statScreen.SetActive(true);
+            gm.statScreenOpen = true;
+        }
+        else
+        {
+            gm.statScreen.SetActive(false);
+            gm.statScreenOpen = false;
+        }
     }
 }
 
