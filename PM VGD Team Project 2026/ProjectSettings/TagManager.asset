@@ -24,6 +24,7 @@ TagManager:
   - room
   - roomOne
   - blacksmithDoor
+  - coin
   layers:
   - Default
   - TransparentFX

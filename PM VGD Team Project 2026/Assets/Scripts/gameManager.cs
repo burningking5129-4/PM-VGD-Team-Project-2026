@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.Rendering;
 using Unity.Cinemachine;
 using System;
+using System.Text;
 
 public class gameManager : MonoBehaviour
 {
@@ -12,9 +13,18 @@ public class gameManager : MonoBehaviour
     public WeaponScript weapon;
 
     public TextMeshProUGUI gelors;
+    public TextMeshProUGUI agiScore;
+    public TextMeshProUGUI endScore;
+    public TextMeshProUGUI strScore;
 
     public GameObject deathScreen;
     public GameObject upgradeScreen;
+    public GameObject statScreen;
+
+    public bool statScreenOpen = false;
+    public bool agiClicked = false;
+    public bool endClicked = false;
+    public bool strClicked = false;
 
     public Image healthBar;
 
@@ -30,6 +40,8 @@ public class gameManager : MonoBehaviour
             deathScreen.SetActive(false);
             upgradeScreen = GameObject.Find("upgradeScreen");
             upgradeScreen.SetActive(false);
+            statScreen = GameObject.Find("statScreen");
+            statScreen.SetActive(false);
             DontDestroyOnLoad(camera);
             Time.timeScale = 1;
 
@@ -38,6 +50,9 @@ public class gameManager : MonoBehaviour
             healthBar = GameObject.Find("HealthBar").GetComponent<Image>();
 
             gelors = GameObject.Find("gelors").GetComponent<TextMeshProUGUI>();
+            agiScore = GameObject.Find("agilityText").GetComponent<TextMeshProUGUI>();
+            strScore = GameObject.Find("strengthText").GetComponent<TextMeshProUGUI>();
+            endScore = GameObject.Find("enduranceText").GetComponent<TextMeshProUGUI>();
         }
     }
 
@@ -45,6 +60,10 @@ public class gameManager : MonoBehaviour
     void Update()
     {
         gelors.text = "Gelors: " + player.moneyCount;
+        agiScore.text = "Agility: " + player.agility;
+        endScore.text = "Endurance: " + player.endurance;
+        strScore.text = "Strength: " + player.strength;
+
         if (healthBar != null)
         {
             healthBar.fillAmount = (float)player.hp / (float)player.maxhp;
@@ -81,4 +100,19 @@ public class gameManager : MonoBehaviour
         upgradeScreen.SetActive(false);
         Time.timeScale = 1;
     }
+
+    public void agiClick()
+    {
+        agiClicked = true;
+    }
+
+    public void endClick()
+    {
+        endClicked = true;
+    }
+
+    public void strClick()
+    {
+        strClicked = true;
+    } 
 }

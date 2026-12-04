@@ -18,7 +18,27 @@ public class Blacksmith : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        if (player.moneyCount >= agiCost && gm.agiClicked == true)
+        {
+            player.moneyCount -= agiCost;
+            player.agility += 1;
+            agiCost += 2;
+            gm.agiClicked = false;
+        }
+        if (player.moneyCount >= strCost && gm.strClicked == true)
+        {
+            player.moneyCount -= strCost;
+            player.strength += 1;
+            strCost += 2;
+            gm.strClicked = false;
+        }
+        if (player.moneyCount >= endCost && gm.endClicked == true)
+        {
+            player.moneyCount -= endCost;
+            player.endurance += 1;
+            endCost += 2;
+            gm.endClicked = false;
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -28,23 +48,5 @@ public class Blacksmith : MonoBehaviour
             Time.timeScale = 0;
             gm.upgradeScreen.SetActive(true);
         }
-    }
-
-    public void upgradeAGI()
-    {
-        player.agility += 1;
-        agiCost += 2;
-    }
-
-    public void upgradeSTR()
-    {
-        player.strength += 1;
-        agiCost += 2;
-    }
-
-    public void upgradeEND()
-    {
-        player.endurance += 1;
-        endCost += 2;
     }
 }
