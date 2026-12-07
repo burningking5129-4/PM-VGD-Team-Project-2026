@@ -56,10 +56,6 @@ public class enemy : MonoBehaviour
         {
             attackPlayer = true;
         }
-        if(enemyRoomNum != player.playerRoomNum)
-        {
-            attackPlayer = false;
-        }
     }
 
     public void FixedUpdate()
