@@ -20,11 +20,14 @@ public class gameManager : MonoBehaviour
     public GameObject deathScreen;
     public GameObject upgradeScreen;
     public GameObject statScreen;
+    public GameObject bankScreen;
 
     public bool statScreenOpen = false;
     public bool agiClicked = false;
     public bool endClicked = false;
     public bool strClicked = false;
+    public bool depositClicked = false;
+    public bool withdrawClicked = false;
 
     public Image healthBar;
 
@@ -42,6 +45,9 @@ public class gameManager : MonoBehaviour
             upgradeScreen.SetActive(false);
             statScreen = GameObject.Find("statScreen");
             statScreen.SetActive(false);
+            bankScreen = GameObject.Find("bankMenu");
+            bankScreen.SetActive(false);
+            
             DontDestroyOnLoad(camera);
             Time.timeScale = 1;
 
@@ -98,6 +104,7 @@ public class gameManager : MonoBehaviour
     public void closeOut()
     {
         upgradeScreen.SetActive(false);
+        bankScreen.SetActive(false);
         Time.timeScale = 1;
     }
 
@@ -114,5 +121,13 @@ public class gameManager : MonoBehaviour
     public void strClick()
     {
         strClicked = true;
-    } 
+    }
+    public void depositClick()
+    {
+        depositClicked = true;
+    }
+    public void withdrawClick()
+    {
+        withdrawClicked = true;
+    }
 }

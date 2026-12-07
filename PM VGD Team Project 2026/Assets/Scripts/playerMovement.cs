@@ -219,6 +219,10 @@ public class playerMovement : MonoBehaviour
         {
             SceneManager.LoadScene(6);
         }
+        if(collision.gameObject.tag == "bankDoor")
+        {
+            SceneManager.LoadScene(7);
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
