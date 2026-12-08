@@ -6,7 +6,13 @@ public class enemyProjectile : MonoBehaviour
     public string elementType;
 
     public playerMovement player;
-
+    public void Start()
+    {
+        if (player == null)
+        {
+            player = FindAnyObjectByType<playerMovement>();
+        }
+    }
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.tag == "player")

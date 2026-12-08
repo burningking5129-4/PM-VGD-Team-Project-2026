@@ -730,6 +730,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2246339133929084053, guid: 1928b6068c8690d49a279c843c1b7b35, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3792711714754502578, guid: 1928b6068c8690d49a279c843c1b7b35, type: 3}
       propertyPath: m_Name
       value: spear

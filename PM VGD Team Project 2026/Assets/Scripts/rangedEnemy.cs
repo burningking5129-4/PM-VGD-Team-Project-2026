@@ -1,4 +1,6 @@
 using System.Collections;
+using TMPro;
+using Unity.Cinemachine;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -17,10 +19,13 @@ public class rangedEnemy : MonoBehaviour
     public bool isAttacking = false;
     public bool attackPlayer = false;
     public bool playerAround = false;
+    public bool vunerable = false;
 
     public playerMovement player;
     public WeaponScript weapon;
 
+    public Collider2D runDectCollider;
+    public Collider2D enemyCollider;
     public GameObject projectile;
     public Transform firePoint;
 
@@ -39,6 +44,8 @@ public class rangedEnemy : MonoBehaviour
         }
         //playerRoomNum = 0;
         rb = GetComponent<Rigidbody2D>();
+        runDectCollider = GetComponent<BoxCollider2D>();
+        enemyCollider = GetComponent<Collider2D>();
         destination = GameObject.Find("player").transform;
         weapon = player.currentWeaponObj.GetComponent<WeaponScript>();
         firePoint = transform.GetChild(0);
@@ -76,65 +83,64 @@ public class rangedEnemy : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.tag == "player" && GetComponent<BoxCollider2D>())
+        if (other.gameObject.tag == "player" || other.gameObject.tag == "spear" || other.gameObject.tag == "bow" || other.gameObject.tag == "sword")
         {
+            GetComponent<BoxCollider2D>().enabled = false;
             rb.linearVelocity = new Vector2(moveAim.x, moveAim.y) * -speed;
             playerAround = true;
+            vunerable = true;
+            StartCoroutine("detection");
         }
     }
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (other.gameObject.tag == "player" && GetComponent<BoxCollider2D>())
-        {
-            rb.linearVelocity = new Vector2(moveAim.x, moveAim.y) * 0;
-            playerAround = false;
-        }
+       
     }
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        if (collision.gameObject.tag == "attackBox" && GetComponent<CircleCollider2D>())
-        {
-            if (weapon.overlapping)
+            if (collision.gameObject.tag == "attackBox")
             {
-                if (player.isAttacking == true)
+                if (weapon.overlapping)
                 {
-                    //this is helps the player if typing is in favor
-                    if (elementType == "fire" && player.weaponHeld == "bow")
+                    if (player.isAttacking == true)
                     {
-                        health -= weapon.weaponDamage * 1.5f;
-                    }
-                    else if (elementType == "water" && player.weaponHeld == "spear")
-                    {
-                        health -= weapon.weaponDamage * 1.5f;
-                    }
-                    else if (elementType == "nature" && player.weaponHeld == "sword")
-                    {
-                        health -= weapon.weaponDamage * 1.5f;
-                    }
+                        //this is helps the player if typing is in favor
+                        if (elementType == "fire" && player.weaponHeld == "bow")
+                        {
+                            health -= weapon.weaponDamage * 1.5f;
+                        }
+                        else if (elementType == "water" && player.weaponHeld == "spear")
+                        {
+                            health -= weapon.weaponDamage * 1.5f;
+                        }
+                        else if (elementType == "nature" && player.weaponHeld == "sword")
+                        {
+                            health -= weapon.weaponDamage * 1.5f;
+                        }
 
-                    // this is for when the typing is not in favor for the player
-                    else if (elementType == "fire" && player.weaponHeld == "spear")
-                    {
-                        health -= weapon.weaponDamage * 0.75f;
-                    }
-                    else if (elementType == "water" && player.weaponHeld == "sword")
-                    {
-                        health -= weapon.weaponDamage * 0.75f;
-                    }
-                    else if (elementType == "nature" && player.weaponHeld == "bow")
-                    {
-                        health -= weapon.weaponDamage * 0.75f;
-                    }
+                        // this is for when the typing is not in favor for the player
+                        else if (elementType == "fire" && player.weaponHeld == "spear")
+                        {
+                            health -= weapon.weaponDamage * 0.75f;
+                        }
+                        else if (elementType == "water" && player.weaponHeld == "sword")
+                        {
+                            health -= weapon.weaponDamage * 0.75f;
+                        }
+                        else if (elementType == "nature" && player.weaponHeld == "bow")
+                        {
+                            health -= weapon.weaponDamage * 0.75f;
+                        }
 
-                    //if typing doesn't have an effect, normal damage is dealt
-                    else
-                    {
-                        health -= weapon.weaponDamage;
+                        //if typing doesn't have an effect, normal damage is dealt
+                        else
+                        {
+                            health -= weapon.weaponDamage;
+                        }
                     }
                 }
             }
-        }
     }
 
     IEnumerator attack()
@@ -145,9 +151,14 @@ public class rangedEnemy : MonoBehaviour
             isAttacking = false;
             //this is the issue for the enemy not working, i belive its something to deal with the "destination" in "AddForce(destination.transform.forward * projVelocity)"
             GameObject p = Instantiate(projectile, firePoint.position, firePoint.rotation);
-            p.GetComponent<Rigidbody>().AddForce(destination.transform.forward * projVelocity);
+            p.GetComponent<Rigidbody2D>().AddForce(destination.transform.forward * projVelocity);
             Destroy(p, projLifespan);
         }
 
+    }
+    IEnumerator detection()
+    {
+        yield return new WaitForSeconds(5);
+        GetComponent<BoxCollider2D>().enabled = true;
     }
 }

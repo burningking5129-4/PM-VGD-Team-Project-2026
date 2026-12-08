@@ -41,10 +41,11 @@ public class enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (enemyRoomNum == player.playerRoomNum && attackPlayer == true)
+        if (attackPlayer == true)
         {
             Vector3 direction = (destination.position - transform.position);
             moveAim = direction;
+            rb.linearVelocity = new Vector2(moveAim.x, moveAim.y) * speed;
         }
 
         if(health <= 0)
@@ -55,14 +56,6 @@ public class enemy : MonoBehaviour
         if(enemyRoomNum == player.playerRoomNum)
         {
             attackPlayer = true;
-        }
-    }
-
-    public void FixedUpdate()
-    {
-        if (enemyRoomNum == player.playerRoomNum && attackPlayer == true)
-        {
-            rb.linearVelocity = new Vector2(moveAim.x, moveAim.y) * speed;
         }
     }
 
