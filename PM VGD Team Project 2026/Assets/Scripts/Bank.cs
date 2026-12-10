@@ -22,12 +22,14 @@ public class Bank : MonoBehaviour
         if (player.moneyCount > 0 && gm.depositClicked == true)
         {
             bankMoneyCount = player.moneyCount;
-            player.moneyCount = 0; 
+            player.moneyCount = 0;
+            gm.depositClicked = false;
         }
-        if (player.moneyCount > 0 && gm.withdrawClicked == true)
+        if (gm.withdrawClicked == true)
         {
             player.moneyCount = bankMoneyCount;
             bankMoneyCount = 0;
+            gm.withdrawClicked = false;
         }
     }
 

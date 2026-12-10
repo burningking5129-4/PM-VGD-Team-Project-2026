@@ -51,6 +51,7 @@ public class enemy : MonoBehaviour
         if(health <= 0)
         {
             Destroy(gameObject);
+            player.moneyCount++;
         }
 
         if(enemyRoomNum == player.playerRoomNum)

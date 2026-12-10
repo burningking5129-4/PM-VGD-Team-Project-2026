@@ -94,6 +94,7 @@ public class gameManager : MonoBehaviour
     public void LoadCity()
     {
         LoadLevel(0);
+        deathScreen.SetActive(false);
     }
 
     public void quit()
