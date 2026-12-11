@@ -6,12 +6,11 @@ using UnityEngine.SceneManagement;
 public class playerMovement : MonoBehaviour
 {
     //player movement variables \ speed doesnt change in script, must change in inspector
-    public float speed = 3.5f;
     public float hp = 100f;
     public float maxhp = 100f;
-    public float agility = 1;
-    public float endurance = 1;
-    public float strength = 1;
+    public float agility = 1f;
+    public float endurance = 1f;
+    public float strength = 1f;
 
     public int moneyCount = 0;
     public int playerRoomNum;
@@ -83,7 +82,7 @@ public class playerMovement : MonoBehaviour
     //defines the velocity
     void Update()
     {
-        rb.linearVelocity = moveInput * speed;
+        rb.linearVelocity = moveInput * agility;
         rb.rotation = Mathf.Atan2(Camera.main.ScreenToWorldPoint(Input.mousePosition).y - transform.position.y, Camera.main.ScreenToWorldPoint(Input.mousePosition).x - transform.position.x) * Mathf.Rad2Deg;
 
         if (armorFlag == true)
