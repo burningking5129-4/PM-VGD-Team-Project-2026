@@ -72,15 +72,15 @@ public class enemy : MonoBehaviour
             //but thats more of a balancing issue that we can deal with in BETA
             if (player.armorType == "fire" && elementType == "water")
             {
-                player.hp -= strength * 1.5f;
+                player.hp -= strength * 1.5f + player.strength;
             }
             else if (player.armorType == "water" && elementType == "nature")
             {
-                player.hp -= strength * 1.5f;
+                player.hp -= strength * 1.5f + player.strength;
             }
             else if (player.armorType == "nature" && elementType == "fire")
             {
-                player.hp -= strength * 1.5f;
+                player.hp -= strength * 1.5f + player.strength;
             }
             else
             {
@@ -115,35 +115,35 @@ public class enemy : MonoBehaviour
                     //this is helps the player if typing is in favor
                     if (elementType == "fire" && player.weaponHeld == "bow")
                     {
-                        health -= weapon.weaponDamage * 1.5f;
+                        health -= weapon.weaponDamage * 1.5f + player.strength;
                     }
                     else if (elementType == "water" && player.weaponHeld == "spear")
                     {
-                        health -= weapon.weaponDamage * 1.5f;
+                        health -= weapon.weaponDamage * 1.5f + player.strength;
                     }
                     else if (elementType == "nature" && player.weaponHeld == "sword")
                     {
-                        health -= weapon.weaponDamage * 1.5f;
+                        health -= weapon.weaponDamage * 1.5f + player.strength;
                     }
 
                     // this is for when the typing is not in favor for the player
                     else if(elementType == "fire" && player.weaponHeld == "spear")
                     {
-                        health -= weapon.weaponDamage * 0.75f;
+                        health -= weapon.weaponDamage * 0.75f + player.strength;
                     }
                     else if (elementType == "water" && player.weaponHeld == "sword")
                     {
-                        health -= weapon.weaponDamage * 0.75f;
+                        health -= weapon.weaponDamage * 0.75f + player.strength;
                     }
                     else if (elementType == "nature" && player.weaponHeld == "bow")
                     {
-                        health -= weapon.weaponDamage * 0.75f;
+                        health -= weapon.weaponDamage * 0.75f + player.strength;
                     }
 
                     //if typing doesn't have an effect, normal damage is dealt
                     else
                     {
-                        health -= weapon.weaponDamage;
+                        health -= weapon.weaponDamage + player.strength;
                     }
                 }
             }

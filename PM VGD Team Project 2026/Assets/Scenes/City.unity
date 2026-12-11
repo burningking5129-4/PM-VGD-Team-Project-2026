@@ -1970,10 +1970,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d51af84b98f8a7b4583ca0c6017f707a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::playerMovement
-  speed: 3.5
   hp: 100
   maxhp: 100
-  agility: 1
+  agility: 10
   endurance: 1
   strength: 1
   moneyCount: 0

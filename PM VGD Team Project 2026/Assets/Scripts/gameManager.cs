@@ -95,6 +95,7 @@ public class gameManager : MonoBehaviour
     {
         LoadLevel(0);
         deathScreen.SetActive(false);
+        player.hp = player.maxhp;
     }
 
     public void quit()
