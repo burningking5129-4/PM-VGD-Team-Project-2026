@@ -49,14 +49,18 @@ public class rangedEnemy : MonoBehaviour
         destination = GameObject.Find("player").transform;
         weapon = player.currentWeaponObj.GetComponent<WeaponScript>();
         firePoint = transform.GetChild(0);
+
+
+
     }
 
     // Update is called once per frame
     void Update()
     {
+        Vector2 direction = (destination.position - transform.position);
+
         if (enemyRoomNum == player.playerRoomNum)
         {
-            Vector3 direction = (destination.position - transform.position);
             moveAim = direction;
         }
 
@@ -149,9 +153,9 @@ public class rangedEnemy : MonoBehaviour
         if (isAttacking == true)
         {
             isAttacking = false;
-            //this is the issue for the enemy not working, i belive its something to deal with the "destination" in "AddForce(destination.transform.forward * projVelocity)"
+
             GameObject p = Instantiate(projectile, firePoint.position, firePoint.rotation);
-            p.GetComponent<Rigidbody2D>().AddForce(destination.transform.forward * projVelocity);
+            //p.GetComponent<Rigidbody2D>().AddForce(direction * projVelocity);
             Destroy(p, projLifespan);
         }
 
