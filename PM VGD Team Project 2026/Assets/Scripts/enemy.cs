@@ -144,6 +144,7 @@ public class enemy : MonoBehaviour
                     else
                     {
                         health -= weapon.weaponDamage + player.strength;
+                        Debug.Log(weapon.weaponDamage + player.strength);
                     }
                 }
             }

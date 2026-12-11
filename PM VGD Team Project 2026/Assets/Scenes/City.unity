@@ -1972,7 +1972,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::playerMovement
   hp: 100
   maxhp: 100
-  agility: 10
+  agility: 1
   endurance: 1
   strength: 1
   moneyCount: 0

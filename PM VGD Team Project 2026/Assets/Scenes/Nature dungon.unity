@@ -644,6 +644,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2420164773726860325, guid: 3fa34f359d70b934abd9de8c629b9e92, type: 3}
+      propertyPath: health
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 2420164773726860325, guid: 3fa34f359d70b934abd9de8c629b9e92, type: 3}
       propertyPath: enemyRoomNum
       value: 1
       objectReference: {fileID: 0}
