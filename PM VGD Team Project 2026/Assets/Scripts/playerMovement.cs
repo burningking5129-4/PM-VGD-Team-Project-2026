@@ -145,7 +145,7 @@ public class playerMovement : MonoBehaviour
         {
             if (collision.gameObject.tag == findWeaponName())
             {
-                collision.gameObject.transform.SetPositionAndRotation(weaponSlot.position, new Quaternion(0, 0, 0, 0));
+                collision.gameObject.transform.SetPositionAndRotation(weaponSlot.position, weaponSlot.rotation);
 
                 weaponHeld = collision.gameObject.tag;
 

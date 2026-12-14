@@ -63,7 +63,7 @@ public class WeaponScript : MonoBehaviour
             arrows--;
 
             GameObject p = Instantiate(projectile, firePoint.position, firePoint.rotation);
-            p.GetComponent<Rigidbody>().AddForce(firingDirection.transform.forward * arrowVelocity);
+            p.GetComponent<Rigidbody>().AddForce(firingDirection.transform.right * arrowVelocity);
             Destroy(p, arrowLifespan);
         }
     }

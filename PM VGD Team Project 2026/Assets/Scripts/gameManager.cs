@@ -56,9 +56,9 @@ public class gameManager : MonoBehaviour
             healthBar = GameObject.Find("HealthBar").GetComponent<Image>();
 
             gelors = GameObject.Find("gelors").GetComponent<TextMeshProUGUI>();
-            agiScore = GameObject.Find("agilityText").GetComponent<TextMeshProUGUI>();
-            strScore = GameObject.Find("strengthText").GetComponent<TextMeshProUGUI>();
-            endScore = GameObject.Find("enduranceText").GetComponent<TextMeshProUGUI>();
+            //agiScore = GameObject.Find("agilityText").GetComponent<TextMeshProUGUI>();
+            //strScore = GameObject.Find("strengthText").GetComponent<TextMeshProUGUI>();
+            //endScore = GameObject.Find("enduranceText").GetComponent<TextMeshProUGUI>();
         }
     }
 
