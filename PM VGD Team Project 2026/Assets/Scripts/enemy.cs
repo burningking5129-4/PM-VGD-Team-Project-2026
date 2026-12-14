@@ -14,6 +14,7 @@ public class enemy : MonoBehaviour
 
     public bool isAttacking = false;
     public bool attackPlayer = false;
+    public bool isBoss = false;
 
     public playerMovement player;
     public WeaponScript weapon;

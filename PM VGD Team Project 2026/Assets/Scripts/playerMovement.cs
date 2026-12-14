@@ -14,6 +14,7 @@ public class playerMovement : MonoBehaviour
 
     public int moneyCount = 0;
     public int playerRoomNum;
+    public int bankMoney = 0;
 
     public string foundWeapon;
     public string[] weaponsKnown;

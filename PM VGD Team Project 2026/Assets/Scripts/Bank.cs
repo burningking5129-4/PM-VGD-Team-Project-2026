@@ -14,6 +14,7 @@ public class Bank : MonoBehaviour
     {
         player = GameObject.Find("player").GetComponent<playerMovement>();
         gm = GameObject.Find("gameManager").GetComponent<gameManager>();
+        bankMoneyCount = player.bankMoney;
     }
 
     // Update is called once per frame
@@ -22,12 +23,14 @@ public class Bank : MonoBehaviour
         if (player.moneyCount > 0 && gm.depositClicked == true)
         {
             bankMoneyCount = player.moneyCount;
+            player.bankMoney = player.moneyCount;
             player.moneyCount = 0;
             gm.depositClicked = false;
         }
         if (gm.withdrawClicked == true)
         {
             player.moneyCount = bankMoneyCount;
+            player.bankMoney = 0;
             bankMoneyCount = 0;
             gm.withdrawClicked = false;
         }

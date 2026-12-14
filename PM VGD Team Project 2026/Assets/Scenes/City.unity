@@ -787,6 +787,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 609349935}
     - target: {fileID: 6200870295871382247, guid: 1928b6068c8690d49a279c843c1b7b35, type: 3}
+      propertyPath: weaponRb
+      value: 
+      objectReference: {fileID: 1580257755}
+    - target: {fileID: 6200870295871382247, guid: 1928b6068c8690d49a279c843c1b7b35, type: 3}
       propertyPath: weaponType
       value: melee
       objectReference: {fileID: 0}
@@ -798,7 +802,8 @@ PrefabInstance:
       propertyPath: weaponCooldown
       value: 2
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2535006085729013592, guid: 1928b6068c8690d49a279c843c1b7b35, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -1972,10 +1977,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::playerMovement
   hp: 100
   maxhp: 100
-  agility: 1
+  agility: 3
   endurance: 1
   strength: 1
-  moneyCount: 0
+  moneyCount: 50
   playerRoomNum: 0
   foundWeapon: 
   weaponsKnown: []
@@ -5152,6 +5157,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
+--- !u!50 &1580257755 stripped
+Rigidbody2D:
+  m_CorrespondingSourceObject: {fileID: -6916090469034256026, guid: 1928b6068c8690d49a279c843c1b7b35, type: 3}
+  m_PrefabInstance: {fileID: 378048710}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1686233819
 GameObject:
   m_ObjectHideFlags: 0
