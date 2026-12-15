@@ -37,7 +37,7 @@ public class Blacksmith : MonoBehaviour
             player.moneyCount -= endCost;
             player.endurance += 1;
             endCost += 2;
-            player.hp += player.endurance * 10;
+            player.hp += player.endurance * 5;
             player.maxhp = player.hp;
             gm.endClicked = false;
         }
