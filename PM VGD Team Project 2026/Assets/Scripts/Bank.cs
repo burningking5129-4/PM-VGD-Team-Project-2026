@@ -7,7 +7,7 @@ public class Bank : MonoBehaviour
 
     public int bankMoneyCount;
     public int transferAmount;
-
+    public GameObject Coin;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -27,7 +27,7 @@ public class Bank : MonoBehaviour
             player.bankMoney = player.moneyCount;
             player.moneyCount = 0;
             gm.depositClicked = false;
-            Play SFX
+            Coin .SetActive(true);
         }
         if (gm.withdrawClicked == true)
         {
@@ -35,6 +35,7 @@ public class Bank : MonoBehaviour
             player.bankMoney = 0;
             bankMoneyCount = 0;
             gm.withdrawClicked = false;
+            Coin.SetActive(true);
         }
     }
 
