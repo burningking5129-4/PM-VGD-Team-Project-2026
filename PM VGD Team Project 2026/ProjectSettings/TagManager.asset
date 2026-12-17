@@ -26,6 +26,7 @@ TagManager:
   - blacksmithDoor
   - coin
   - bankDoor
+  - Boss trigger
   layers:
   - Default
   - TransparentFX

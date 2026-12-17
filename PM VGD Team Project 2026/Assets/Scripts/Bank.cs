@@ -8,13 +8,14 @@ public class Bank : MonoBehaviour
     public int bankMoneyCount;
     public int transferAmount;
 
-
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         player = GameObject.Find("player").GetComponent<playerMovement>();
         gm = GameObject.Find("gameManager").GetComponent<gameManager>();
         bankMoneyCount = player.bankMoney;
+        Coin = GameObject.Find("CoinSFX");
     }
 
     // Update is called once per frame
@@ -26,6 +27,7 @@ public class Bank : MonoBehaviour
             player.bankMoney = player.moneyCount;
             player.moneyCount = 0;
             gm.depositClicked = false;
+            Play SFX
         }
         if (gm.withdrawClicked == true)
         {
