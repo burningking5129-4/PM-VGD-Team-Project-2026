@@ -51,5 +51,4 @@ public class Blacksmith : MonoBehaviour
             gm.upgradeScreen.SetActive(true);
         }
     }
-    
 }
