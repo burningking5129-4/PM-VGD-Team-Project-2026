@@ -82,6 +82,7 @@ public class playerMovement : MonoBehaviour
         gate[0] = "fireGate";
         gate[1] = "waterGate";
         gate[2] = "natureGate";
+        
     }
 
     //defines the velocity
@@ -238,8 +239,7 @@ public class playerMovement : MonoBehaviour
 
         if (other.gameObject.tag == "Boss trigger");
         {
-            gameObject.tag = "RoomMusic"; stopaudio = true;
-            gameObject.tag = "BossMusic"; playaudio = true;
+            
 
         
         }
