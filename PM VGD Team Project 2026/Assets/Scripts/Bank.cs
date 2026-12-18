@@ -4,14 +4,10 @@ public class Bank : MonoBehaviour
 {
     playerMovement player;
     gameManager gm;
-    public GameObject Coin;
+    
     public int bankMoneyCount;
     public int transferAmount;
-<<<<<<< Updated upstream
-    
-=======
-   
->>>>>>> Stashed changes
+
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -31,11 +27,9 @@ public class Bank : MonoBehaviour
             player.bankMoney = player.moneyCount;
             player.moneyCount = 0;
             gm.depositClicked = false;
-<<<<<<< Updated upstream
-            Coin.SetActive(true);
-=======
-           
->>>>>>> Stashed changes
+
+            
+
         }
         if (gm.withdrawClicked == true)
         {
