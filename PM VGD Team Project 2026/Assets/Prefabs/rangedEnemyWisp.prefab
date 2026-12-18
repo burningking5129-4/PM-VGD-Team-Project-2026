@@ -112,7 +112,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e49122958a8e9c449b1c68a3ede51f69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::rangedEnemy
-  health: 10
+  health: 20
   enemyRoomNum: 0
   speed: 2
   attackCooldown: 1.5

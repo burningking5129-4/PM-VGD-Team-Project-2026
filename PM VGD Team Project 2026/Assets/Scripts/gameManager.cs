@@ -32,7 +32,7 @@ public class gameManager : MonoBehaviour
     public Image healthBar;
 
     public CinemachineCamera camera;
-
+    public Camera mainCamera;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -49,6 +49,8 @@ public class gameManager : MonoBehaviour
             bankScreen.SetActive(false);
             
             DontDestroyOnLoad(camera);
+            mainCamera = Camera.main;
+            DontDestroyOnLoad(mainCamera);
             Time.timeScale = 1;
 
             player = GameObject.Find("player").GetComponent<playerMovement>();

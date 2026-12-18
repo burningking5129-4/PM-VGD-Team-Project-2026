@@ -201,7 +201,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b01c2aca3701f8243b648984334a6433, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemy
-  health: 10
+  health: 30
   enemyRoomNum: 0
   speed: 1
   strength: 10
@@ -209,6 +209,7 @@ MonoBehaviour:
   elementType: 
   isAttacking: 0
   attackPlayer: 0
+  isBoss: 0
   player: {fileID: 0}
   weapon: {fileID: 0}
 --- !u!58 &8623565676519726281

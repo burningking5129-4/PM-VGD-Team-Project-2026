@@ -1,6 +1,7 @@
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 
 public class WeaponScript : MonoBehaviour
@@ -10,6 +11,7 @@ public class WeaponScript : MonoBehaviour
 
     [Header("Object Refrences")]
     public Rigidbody2D weaponRb;
+    public WeaponScript currentWeapon;
     public GameObject weaponSlot;
     public GameObject projectile;
     public GameObject attackBox;
@@ -34,7 +36,8 @@ public class WeaponScript : MonoBehaviour
     public int maxArrowsDrawn;
     public int arrowLifespan;
     public int arrowVelocity;
-    public int arrowRegenRate;
+    public int arrowRate;
+    public int loadRate;
     public bool loadingArrows;
 
 
@@ -44,6 +47,7 @@ public class WeaponScript : MonoBehaviour
         weaponRb = GetComponent<Rigidbody2D>();
         firingDirection = Camera.main;
         enemy = gameObject.GetComponent<enemy>();
+        firePoint = transform.GetChild(0);
     }
     
     public void Attack()
@@ -56,15 +60,10 @@ public class WeaponScript : MonoBehaviour
             StartCoroutine("attackLength");
         }
 
-        if (player.canAttack && weaponType == "ranged")
+        if (player.canAttack && weaponType == "ranged" && loadingArrows == false)
         {
             player.canAttack = false;
-
-            arrows--;
-
-            GameObject p = Instantiate(projectile, firePoint.position, firePoint.rotation);
-            p.GetComponent<Rigidbody>().AddForce(firingDirection.transform.right * arrowVelocity);
-            Destroy(p, arrowLifespan);
+            StartCoroutine("bow");
         }
     }
 
@@ -97,5 +96,31 @@ public class WeaponScript : MonoBehaviour
         player.isAttacking = false;
     }
 
+    IEnumerator bow()
+    {
+        arrows--;
+
+        GameObject p = Instantiate(projectile, firePoint.position, firePoint.rotation);
+        p.GetComponent<Rigidbody2D>().AddForce(firingDirection.transform.right * arrowVelocity + firingDirection.transform.up * arrowVelocity);
+        Destroy(p, arrowLifespan);
+
+        yield return new WaitForSeconds(arrowRate);
+
+        player.canAttack = true;
+
+        if (arrows <= 0)
+        {
+            loadingArrows = true;
+            StartCoroutine("arrowRegen");
+        }
+    }
+
+    IEnumerator arrowRegen()
+    {
+        yield return new WaitForSeconds(loadRate);
+
+            arrows = maxArrows;    
+            loadingArrows = false;
+    }
     // Note for self, add the hitboxes for the weapons and make the arrow
 }

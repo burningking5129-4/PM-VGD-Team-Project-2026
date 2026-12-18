@@ -28,6 +28,7 @@ TagManager:
   - bankDoor
   - Boss trigger
   - CoinSFX
+  - arrow
   layers:
   - Default
   - TransparentFX
