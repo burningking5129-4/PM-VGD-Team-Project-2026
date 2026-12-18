@@ -42,13 +42,17 @@ public class playerMovement : MonoBehaviour
     public bool armorFlag = false;
     public bool isAttacking = false;
     public bool canAttack = false;
+    public bool playaudio = false;
+    public bool stopaudio = false;
 
+    
     public GameObject loadWeapon;
     public GameObject currentWeaponObj;
     public GameObject findingWeapon;
     public GameObject spawnPoint;
     public Collider2D currentWeaponCol;
 
+    public GameObject audiosource;
     public gameManager gm;
     public WeaponScript weapon;
     public roomDetection roomDec;
@@ -230,6 +234,14 @@ public class playerMovement : MonoBehaviour
         if (other.gameObject.tag == "room")
         {
             playerRoomNum = other.GetComponent<roomDetection>().roomNum;
+        }
+
+        if (other.gameObject.tag == "Boss trigger");
+        {
+            gameObject.tag = "RoomMusic"; stopaudio = true;
+            gameObject.tag = "BossMusic"; playaudio = true;
+
+        
         }
     }
     public void Drop()

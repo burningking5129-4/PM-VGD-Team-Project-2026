@@ -746,11 +746,11 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 27a70d0a84ec82c4d9c2521db70b5e16, type: 3}
+  m_Resource: {fileID: 8300000, guid: 0cf3bdf246c354e43a45f671de6af2b6, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.6
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -2206,11 +2206,14 @@ MonoBehaviour:
   armorFlag: 0
   isAttacking: 0
   canAttack: 0
+  playaudio: 0
+  stopaudio: 0
   loadWeapon: {fileID: 0}
   currentWeaponObj: {fileID: 0}
   findingWeapon: {fileID: 0}
   spawnPoint: {fileID: 383215982}
   currentWeaponCol: {fileID: 0}
+  audiosource: {fileID: 0}
   gm: {fileID: 1028987851}
   weapon: {fileID: 0}
   roomDec: {fileID: 0}
