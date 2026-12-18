@@ -30,7 +30,7 @@ public class gameManager : MonoBehaviour
     public bool withdrawClicked = false;
 
     public Image healthBar;
-
+    public GameObject Coin;
     public CinemachineCamera camera;
     public Camera mainCamera;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -52,6 +52,7 @@ public class gameManager : MonoBehaviour
             mainCamera = Camera.main;
             DontDestroyOnLoad(mainCamera);
             Time.timeScale = 1;
+            Coin = GameObject.Find("CoinSFX");
 
             player = GameObject.Find("player").GetComponent<playerMovement>();
 
@@ -115,6 +116,7 @@ public class gameManager : MonoBehaviour
     public void agiClick()
     {
         agiClicked = true;
+
     }
 
     public void endClick()
@@ -129,9 +131,11 @@ public class gameManager : MonoBehaviour
     public void depositClick()
     {
         depositClicked = true;
+        Coin.SetActive(true);
     }
     public void withdrawClick()
     {
         withdrawClicked = true;
+        Coin.SetActive(true);
     }
 }

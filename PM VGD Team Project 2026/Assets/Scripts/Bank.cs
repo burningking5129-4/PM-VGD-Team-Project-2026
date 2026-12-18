@@ -4,10 +4,14 @@ public class Bank : MonoBehaviour
 {
     playerMovement player;
     gameManager gm;
-
+    public GameObject Coin;
     public int bankMoneyCount;
     public int transferAmount;
-    public GameObject Coin;
+<<<<<<< Updated upstream
+    
+=======
+   
+>>>>>>> Stashed changes
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -15,7 +19,7 @@ public class Bank : MonoBehaviour
         player = GameObject.Find("player").GetComponent<playerMovement>();
         gm = GameObject.Find("gameManager").GetComponent<gameManager>();
         bankMoneyCount = player.bankMoney;
-        Coin = GameObject.Find("CoinSFX");
+        
     }
 
     // Update is called once per frame
@@ -27,7 +31,11 @@ public class Bank : MonoBehaviour
             player.bankMoney = player.moneyCount;
             player.moneyCount = 0;
             gm.depositClicked = false;
-            Coin .SetActive(true);
+<<<<<<< Updated upstream
+            Coin.SetActive(true);
+=======
+           
+>>>>>>> Stashed changes
         }
         if (gm.withdrawClicked == true)
         {
@@ -35,7 +43,7 @@ public class Bank : MonoBehaviour
             player.bankMoney = 0;
             bankMoneyCount = 0;
             gm.withdrawClicked = false;
-            Coin.SetActive(true);
+            
         }
     }
 
